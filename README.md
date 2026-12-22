@@ -5,7 +5,7 @@ A playable 3D version of a warped, circular chess board. Its 64 curved squares b
 The name comes from [Apollonian circles](https://en.wikipedia.org/wiki/Apollonian_circles), the pattern the curved lines closely follow.
 
 - Tap a piece, then tap where it should go.
-- Play a friend on the same screen, or the computer at three levels.
+- Play a friend on the same screen, the computer at three levels, or someone on another device with an invite link.
 - Full chess rules, including castling, en passant, promotion and draws.
 - Captured pieces rest in the two wells.
 
@@ -20,4 +20,8 @@ Edit the files in `src/`, then run `python3 build.py` to rebuild `index.html`.
 - `src/cells.json`: the shape and height of every square
 - `src/engine.js`: chess rules and the computer player
 - `src/page.html`: the board, the pieces and the controls
-- `src/online.js`: two-device play, used only by the claude.ai version
+- `src/online.js`: two-device play
+- `src/store.js`: saves two-device games in a Firebase Realtime Database
+- `database.rules.json`: the rules to publish in that database
+
+The database address is `GAME_DB` at the top of `build.py`. Leave it empty to build the game without two-device play.

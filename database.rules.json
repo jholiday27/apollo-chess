@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "games": {
+      "$id": {
+        ".read": "$id.length >= 20",
+        ".write": "$id.length >= 20 && $id.length <= 40 && (newData.exists() || data.child('p1').val() === '')",
+        ".validate": "newData.hasChildren(['p0', 'p1', 'f', 'n', 'moves', 'quit', 'at'])",
+        "p0": { ".validate": "newData.isString() && newData.val().length > 5 && newData.val().length <= 40 && (!data.exists() || newData.val() === data.val())" },
+        "p1": { ".validate": "newData.isString() && newData.val().length <= 40 && (!data.exists() || data.val() === '' || newData.val() === data.val())" },
+        "f": { ".validate": "(newData.val() === 0 || newData.val() === 1) && (!data.exists() || newData.val() === data.val())" },
+        "n": { ".validate": "newData.isNumber() && (newData.val() === data.val() || (!data.exists() && newData.val() === 0) || newData.val() === data.val() + 1)" },
+        "moves": { ".validate": "newData.isString() && newData.val().length <= 6000 && (!data.exists() || newData.val().beginsWith(data.val()) || newData.parent().child('n').val() === data.parent().child('n').val() + 1)" },
+        "quit": { ".validate": "newData.val() === '' || newData.val() === 'w' || newData.val() === 'b'" },
+        "at": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

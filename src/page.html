@@ -35,6 +35,7 @@ dialog{border:0;border-radius:18px;background:var(--deep);color:var(--ink);paddi
 dialog::backdrop{background:#04181ab3}
 dialog p{margin:8px 0 16px;color:var(--soft)}
 .room{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}#rooms{max-height:44vh;overflow-y:auto}#lobbyNote{margin:10px 0;color:var(--hot)}#lobbyNote:empty{display:none}button[hidden],.row[hidden]{display:none}
+#inviteLink{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#06211f;color:var(--ink);font:16px Figtree,system-ui,sans-serif}#copied{min-height:1.45em;margin:8px 0}
 .row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1 1 auto}
 .main{background:var(--go);color:#06282b;border-color:var(--go)}.main:hover{background:#8af0df}
 @media(min-width:900px){#app{grid-template-columns:minmax(0,1fr) 270px}header,#stage,#hint,nav{grid-column:1}aside{grid-area:1/2/5/3}#movesBtn{display:none}aside[hidden]{display:flex}}
@@ -54,6 +55,8 @@ dialog p{margin:8px 0 16px;color:var(--soft)}
 <dialog id="ask" aria-labelledby="at"><h2 id="at">Start a new game?</h2><p>This clears the board and the moves so far.</p><div class="row"><button id="yes" class="main">New game</button><button id="no">Keep playing</button></div></dialog>
 <dialog id="giveup" aria-labelledby="gt"><h2 id="gt">Resign this game?</h2><p>The other player wins, and you can play again after.</p><div class="row"><button id="concede" class="main">Resign</button><button id="stay">Keep playing</button></div></dialog>
 <dialog id="lobby" aria-labelledby="lt"><h2 id="lt">Play online</h2><p>Each of you opens this page on your own device. Moves show up on both boards.</p><div id="rooms"></div><p id="lobbyNote" role="status"></p><div class="row" id="starts"><button id="startW" class="main">New game as White</button><button id="startB">New game as Black</button></div><div class="row" style="margin-top:8px"><button id="lobbyClose">Close</button></div></dialog>
+<dialog id="sendInvite" aria-labelledby="st"><h2 id="st">Invite the other player</h2><p>Send them this link. Only people who have it can join.</p><input id="inviteLink" readonly aria-label="Invite link"><p id="copied" role="status"></p><div class="row"><button id="copyLink" class="main">Copy link</button><button id="share">Share</button><button id="inviteDone">Done</button></div></dialog>
+<dialog id="invited" aria-labelledby="it"><h2 id="it">You're invited to a game</h2><p id="invitedAs"></p><div class="row"><button id="accept" class="main">Join the game</button><button id="decline">Not now</button></div></dialog>
 <dialog id="end" aria-labelledby="et"><h2 id="et"></h2><p id="ew"></p><div class="row"><button id="again" class="main">Play again</button><button id="look">Look at the board</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
