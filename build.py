@@ -8,7 +8,7 @@ SRC = ROOT / "src"
 # The web address of the Firebase Realtime Database that holds two-device games.
 # It isn't a secret: database.rules.json decides what anyone can do with it.
 # Leave it empty to build the game without online play.
-GAME_DB = ""
+GAME_DB = "https://apollo-chess-default-rtdb.firebaseio.com"
 
 
 def build(game_db):

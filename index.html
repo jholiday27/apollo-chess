@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Apollo Chess</title>
-<meta name="claude:search" content="Apollo Chess: a playable 3D chess game on a round, warped board whose 64 curved squares rise and fall like hills around two round wells. Tap a piece, then tap where it should go. Play a friend on the same screen or play the computer, with full chess rules, undo and a move list. Wooden board on a deep teal table.">
+<meta name="claude:search" content="Apollo Chess: a playable 3D chess game on a round, warped board whose 64 curved squares rise and fall like hills around two round wells. Tap a piece, then tap where it should go. Play someone online from another device, play a friend on the same screen, or play the computer, with full chess rules, undo and a move list. Wooden board on a deep teal table.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
 <style>
@@ -47,7 +47,7 @@ dialog p{margin:8px 0 16px;color:var(--soft)}
 <div id="stage"><div id="load">Setting up the board…</div>
 <canvas id="view" tabindex="0" aria-label="3D chess board. Use the arrow keys to move between squares and Enter to choose a piece or a square."></canvas></div><p id="hint" aria-live="polite"></p>
 <nav aria-label="Game controls">
-<select id="mode" aria-label="Who is playing"><option value="two">Two players</option><option value="0">Computer: easy</option><option value="1">Computer: medium</option><option value="2">Computer: hard</option></select>
+<select id="mode" aria-label="Who is playing"><option value="two">Two players</option><option value="0">Computer: easy</option><option value="1">Computer: medium</option><option value="2">Computer: hard</option><option value="net">Online: another device</option></select>
 <button id="undo">Undo</button><button id="resign" hidden>Resign</button><button id="flip">Turn board</button><button id="top" aria-pressed="false">From above</button><button id="names" aria-pressed="false">Square names</button><button id="sound" aria-pressed="true">Sound</button><button id="movesBtn" aria-expanded="false">Moves</button><button id="new">New game</button></nav>
 <aside id="panel" hidden aria-label="Moves"><div class="row" style="justify-content:space-between;align-items:center"><h2>Moves</h2><button id="closeMoves" style="flex:none">Close</button></div><ol id="moves"></ol><div class="took" id="took"></div></aside>
 </div>
@@ -313,7 +313,7 @@ $("mode").onchange=e=>{const to=e.target.value;if(to=="net"){$("mode").value=mod
 labels.visible=load("names")=="on";$("names").setAttribute("aria-pressed",labels.visible);$("sound").setAttribute("aria-pressed",loud);
 // Saves two-device games in a Firebase Realtime Database, using plain web requests.
 // A game is found only by its long random id, which is what the invite link carries. Nothing lists other people's games.
-const GAMES="";
+const GAMES="https://apollo-chess-default-rtdb.firebaseio.com";
 const publicStore=!GAMES?null:(()=>{
   const url=p=>`${GAMES.replace(/\/+$/,"")}/${p}.json`,fail=code=>Object.assign(new Error(code),{code}),mine=()=>(load("mine")||"").split(" ").filter(Boolean),lists=new Set();
   const keep=id=>save("mine",[id,...mine().filter(x=>x!=id)].slice(0,12).join(" ")),drop=id=>save("mine",mine().filter(x=>x!=id).join(" "));
